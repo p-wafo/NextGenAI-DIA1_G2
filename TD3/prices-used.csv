@@ -1,0 +1,7 @@
+model,input_price,output_price,currency,price_date,price_source
+openai/gpt-oss-120b,0.33,0.71,"USD per million tokens, excl. tax",2026-12-02,https://console.groq.com/docs/models (Groq Developer)
+openai/gpt-oss-20b,0.17,0.36,"USD per million tokens, excl. tax",2026-12-02,https://console.groq.com/docs/models (Groq Developer)
+cohere/north-mini-code:free,N/A,N/A,"USD per million tokens, excl. tax",2026-10-14,"kit, methode-cout-en.md, step 2 (none documented for the exact same model)"
+qwen/qwen3.8-27b,0.80,4.00,"USD per million tokens, excl. tax",2026-12-02,https://console.groq.com/docs/models (Groq Developer)
+dots-studio/dots-3-note-preview:free,N/A,N/A,"USD per million tokens, excl. tax",2026-10-14,"kit, methode-cout-en.md, step 2 (none documented for the exact same model)"
+inclusionai/ling-3.0-flash-sante:free,N/A,N/A,"USD per million tokens, excl. tax",2026-12-02,https://openrouter.ai/api/v1/models/inclusionai/ling-3.0-flash-sante/endpoints (none: no endpoint serves this model)
