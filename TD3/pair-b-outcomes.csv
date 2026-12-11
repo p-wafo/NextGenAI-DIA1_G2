@@ -1,0 +1,9 @@
+configuration,threshold,attempts,access_failures,known_usage_attempts,costed_attempts,coverage,api_equivalent_usd_ex_tax,known_subtotal_usd_ex_tax,api_equivalent_per_question_usd_ex_tax,correct,incorrect,abstentions,expected_error_cost_per_question,expected_abstention_cost_per_question,total_cost_per_question_usd,price_date,price_source
+1 gpt-oss-20b alone,,22,2,20,20,20/20,0.004154,,0.0002077,19,1,0,2.50,0.00,2.5002,2026-12-02,https://console.groq.com/docs/models
+2 gpt-oss-120b alone,,20,0,20,20,20/20,0.007549,,0.0003775,20,0,0,0.00,0.00,0.0004,2026-12-02,https://console.groq.com/docs/models
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),,20,0,20,0,0/20,N/A,,N/A,18,2,0,5.00,0.00,N/A,2026-12-02,https://openrouter.ai/api/v1/models/inclusionai/ling-3.0-flash-sante/endpoints
+4 TD 2 2-of-3 quorum,2 of 3,64,6,58,38,38/58,N/A,0.026419,N/A,17,0,3,0.00,0.75,N/A,2026-10-14;2026-12-02,"https://console.groq.com/docs/models;kit, methode-cout-en.md, step 2"
+5 day 2-of-3 quorum,2 of 3,62,2,60,40,40/60,N/A,0.011703,N/A,20,0,0,0.00,0.00,N/A,2026-12-02,https://console.groq.com/docs/models;https://openrouter.ai/api/v1/models/inclusionai/ling-3.0-flash-sante/endpoints
+6 TD 2 routing rule (Pair C),,22,2,20,10,10/20,N/A,0.003290,N/A,20,0,0,0.00,0.00,N/A,2026-10-14;2026-12-02,"https://console.groq.com/docs/models;kit, methode-cout-en.md, step 2"
+8 priced 2-of-3 quorum (extra),2 of 3,66,8,58,58,58/58,0.030573,,0.0015286,20,0,0,0.00,0.00,0.0015,2026-12-02,https://console.groq.com/docs/models
+7 3-of-5 quorum (optional),3 of 5,106,8,98,58,58/98,N/A,0.030573,N/A,17,0,3,0.00,0.75,N/A,2026-10-14;2026-12-02,"https://console.groq.com/docs/models;kit, methode-cout-en.md, step 2"

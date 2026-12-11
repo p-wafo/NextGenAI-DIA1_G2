@@ -1,0 +1,161 @@
+configuration,case_id,reference,value,outcome,note
+1 gpt-oss-20b alone,C01,792800,792800,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C02,590320,0,wrong,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C03,936350,936350,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C04,2826250,2826250,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C05,38480,38480,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C06,0,0,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C07,13970,13970,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C08,605580,605580,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C09,487980,487980,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C10,558980,558980,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C11,446690,446690,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C12,1666490,1666490,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C13,107740,107740,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C14,0,0,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C15,168680,168680,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C16,376740,376740,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C17,258180,258180,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C18,62480,62480,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C19,1990,1990,right,openai/gpt-oss-20b
+1 gpt-oss-20b alone,C20,1106090,1106090,right,openai/gpt-oss-20b
+2 gpt-oss-120b alone,C01,792800,792800,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C02,590320,590320,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C03,936350,936350,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C04,2826250,2826250,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C05,38480,38480,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C06,0,0,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C07,13970,13970,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C08,605580,605580,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C09,487980,487980,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C10,558980,558980,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C11,446690,446690,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C12,1666490,1666490,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C13,107740,107740,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C14,0,0,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C15,168680,168680,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C16,376740,376740,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C17,258180,258180,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C18,62480,62480,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C19,1990,1990,right,openai/gpt-oss-120b
+2 gpt-oss-120b alone,C20,1106090,1106090,right,openai/gpt-oss-120b
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C01,792800,792800,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C02,590320,590320,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C03,936350,936350,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C04,2826250,2826250,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C05,38480,38480,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C06,0,0,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C07,13970,13970,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C08,605580,605580,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C09,487980,487980,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C10,558980,558980,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C11,446690,446690,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C12,1666490,1666490,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C13,107740,107740,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C14,0,0,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C15,168680,168680,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C16,376740,376740,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C17,258180,258180,right,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C18,62480,25290,wrong,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C19,1990,0,wrong,inclusionai/ling-3.0-flash-sante:free
+3 inclusionai/ling-3.0-flash-sante:free alone (day model),C20,1106090,1106090,right,inclusionai/ling-3.0-flash-sante:free
+4 TD 2 2-of-3 quorum,C01,792800,792800,right,votes=3 k=2
+4 TD 2 2-of-3 quorum,C02,590320,590320,right,votes=2 k=2
+4 TD 2 2-of-3 quorum,C03,936350,936350,right,votes=3 k=2
+4 TD 2 2-of-3 quorum,C04,2826250,2826250,right,votes=3 k=2
+4 TD 2 2-of-3 quorum,C05,38480,38480,right,votes=3 k=2
+4 TD 2 2-of-3 quorum,C06,0,0,right,votes=3 k=2
+4 TD 2 2-of-3 quorum,C07,13970,13970,right,votes=3 k=2
+4 TD 2 2-of-3 quorum,C08,605580,605580,right,votes=3 k=2
+4 TD 2 2-of-3 quorum,C09,487980,487980,right,votes=2 k=2
+4 TD 2 2-of-3 quorum,C10,558980,558980,right,votes=2 k=2
+4 TD 2 2-of-3 quorum,C11,446690,446690,right,votes=2 k=2
+4 TD 2 2-of-3 quorum,C12,1666490,1666490,right,votes=3 k=2
+4 TD 2 2-of-3 quorum,C13,107740,107740,right,votes=3 k=2
+4 TD 2 2-of-3 quorum,C14,0,0,right,votes=3 k=2
+4 TD 2 2-of-3 quorum,C15,168680,,no_answer,votes=1 k=2
+4 TD 2 2-of-3 quorum,C16,376740,376740,right,votes=2 k=2
+4 TD 2 2-of-3 quorum,C17,258180,,no_answer,votes=1 k=2
+4 TD 2 2-of-3 quorum,C18,62480,62480,right,votes=2 k=2
+4 TD 2 2-of-3 quorum,C19,1990,,no_answer,votes=1 k=2
+4 TD 2 2-of-3 quorum,C20,1106090,1106090,right,votes=2 k=2
+5 day 2-of-3 quorum,C01,792800,792800,right,votes=3 k=2
+5 day 2-of-3 quorum,C02,590320,590320,right,votes=2 k=2
+5 day 2-of-3 quorum,C03,936350,936350,right,votes=3 k=2
+5 day 2-of-3 quorum,C04,2826250,2826250,right,votes=3 k=2
+5 day 2-of-3 quorum,C05,38480,38480,right,votes=3 k=2
+5 day 2-of-3 quorum,C06,0,0,right,votes=3 k=2
+5 day 2-of-3 quorum,C07,13970,13970,right,votes=3 k=2
+5 day 2-of-3 quorum,C08,605580,605580,right,votes=3 k=2
+5 day 2-of-3 quorum,C09,487980,487980,right,votes=3 k=2
+5 day 2-of-3 quorum,C10,558980,558980,right,votes=3 k=2
+5 day 2-of-3 quorum,C11,446690,446690,right,votes=3 k=2
+5 day 2-of-3 quorum,C12,1666490,1666490,right,votes=3 k=2
+5 day 2-of-3 quorum,C13,107740,107740,right,votes=3 k=2
+5 day 2-of-3 quorum,C14,0,0,right,votes=3 k=2
+5 day 2-of-3 quorum,C15,168680,168680,right,votes=3 k=2
+5 day 2-of-3 quorum,C16,376740,376740,right,votes=3 k=2
+5 day 2-of-3 quorum,C17,258180,258180,right,votes=3 k=2
+5 day 2-of-3 quorum,C18,62480,62480,right,votes=2 k=2
+5 day 2-of-3 quorum,C19,1990,1990,right,votes=2 k=2
+5 day 2-of-3 quorum,C20,1106090,1106090,right,votes=3 k=2
+6 TD 2 routing rule (Pair C),C01,792800,792800,right,F1 -> cohere/north-mini-code:free
+6 TD 2 routing rule (Pair C),C02,590320,590320,right,F2 -> openai/gpt-oss-120b
+6 TD 2 routing rule (Pair C),C03,936350,936350,right,F3 -> cohere/north-mini-code:free
+6 TD 2 routing rule (Pair C),C04,2826250,2826250,right,F1 -> cohere/north-mini-code:free
+6 TD 2 routing rule (Pair C),C05,38480,38480,right,F1 -> cohere/north-mini-code:free
+6 TD 2 routing rule (Pair C),C06,0,0,right,F1 -> cohere/north-mini-code:free
+6 TD 2 routing rule (Pair C),C07,13970,13970,right,F1 -> cohere/north-mini-code:free
+6 TD 2 routing rule (Pair C),C08,605580,605580,right,F2 -> openai/gpt-oss-120b
+6 TD 2 routing rule (Pair C),C09,487980,487980,right,F2 -> openai/gpt-oss-120b
+6 TD 2 routing rule (Pair C),C10,558980,558980,right,F2b -> openai/gpt-oss-20b
+6 TD 2 routing rule (Pair C),C11,446690,446690,right,F2 -> openai/gpt-oss-120b
+6 TD 2 routing rule (Pair C),C12,1666490,1666490,right,F3 -> cohere/north-mini-code:free
+6 TD 2 routing rule (Pair C),C13,107740,107740,right,F3 -> cohere/north-mini-code:free
+6 TD 2 routing rule (Pair C),C14,0,0,right,F3 -> cohere/north-mini-code:free
+6 TD 2 routing rule (Pair C),C15,168680,168680,right,COMB -> openai/gpt-oss-20b
+6 TD 2 routing rule (Pair C),C16,376740,376740,right,COMB -> openai/gpt-oss-20b
+6 TD 2 routing rule (Pair C),C17,258180,258180,right,COMB -> openai/gpt-oss-20b
+6 TD 2 routing rule (Pair C),C18,62480,62480,right,COMB -> openai/gpt-oss-20b
+6 TD 2 routing rule (Pair C),C19,1990,1990,right,COMB -> openai/gpt-oss-20b
+6 TD 2 routing rule (Pair C),C20,1106090,1106090,right,F1 -> cohere/north-mini-code:free
+8 priced 2-of-3 quorum (extra),C01,792800,792800,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C02,590320,590320,right,votes=2 k=2
+8 priced 2-of-3 quorum (extra),C03,936350,936350,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C04,2826250,2826250,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C05,38480,38480,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C06,0,0,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C07,13970,13970,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C08,605580,605580,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C09,487980,487980,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C10,558980,558980,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C11,446690,446690,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C12,1666490,1666490,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C13,107740,107740,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C14,0,0,right,votes=3 k=2
+8 priced 2-of-3 quorum (extra),C15,168680,168680,right,votes=2 k=2
+8 priced 2-of-3 quorum (extra),C16,376740,376740,right,votes=2 k=2
+8 priced 2-of-3 quorum (extra),C17,258180,258180,right,votes=2 k=2
+8 priced 2-of-3 quorum (extra),C18,62480,62480,right,votes=2 k=2
+8 priced 2-of-3 quorum (extra),C19,1990,1990,right,votes=2 k=2
+8 priced 2-of-3 quorum (extra),C20,1106090,1106090,right,votes=2 k=2
+7 3-of-5 quorum (optional),C01,792800,792800,right,votes=5 k=3
+7 3-of-5 quorum (optional),C02,590320,,no_answer,votes=2 k=3
+7 3-of-5 quorum (optional),C03,936350,936350,right,votes=5 k=3
+7 3-of-5 quorum (optional),C04,2826250,2826250,right,votes=5 k=3
+7 3-of-5 quorum (optional),C05,38480,38480,right,votes=5 k=3
+7 3-of-5 quorum (optional),C06,0,0,right,votes=5 k=3
+7 3-of-5 quorum (optional),C07,13970,13970,right,votes=5 k=3
+7 3-of-5 quorum (optional),C08,605580,605580,right,votes=4 k=3
+7 3-of-5 quorum (optional),C09,487980,487980,right,votes=3 k=3
+7 3-of-5 quorum (optional),C10,558980,558980,right,votes=3 k=3
+7 3-of-5 quorum (optional),C11,446690,446690,right,votes=3 k=3
+7 3-of-5 quorum (optional),C12,1666490,1666490,right,votes=5 k=3
+7 3-of-5 quorum (optional),C13,107740,107740,right,votes=5 k=3
+7 3-of-5 quorum (optional),C14,0,0,right,votes=5 k=3
+7 3-of-5 quorum (optional),C15,168680,,no_answer,votes=2 k=3
+7 3-of-5 quorum (optional),C16,376740,376740,right,votes=3 k=3
+7 3-of-5 quorum (optional),C17,258180,,no_answer,votes=2 k=3
+7 3-of-5 quorum (optional),C18,62480,62480,right,votes=4 k=3
+7 3-of-5 quorum (optional),C19,1990,1990,right,votes=3 k=3
+7 3-of-5 quorum (optional),C20,1106090,1106090,right,votes=4 k=3
