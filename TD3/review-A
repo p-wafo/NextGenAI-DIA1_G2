@@ -1,0 +1,12 @@
+# Review of Pair A, by Pair C
+
+**Reviewer:** Einstein KADJI DIFFO, Cécilia DOSSA
+
+**What was recomputed:** the line `openai/gpt-oss-120b alone` of [configuration-table.csv](configuration-table.csv).
+Tokens summed by hand over the 20 rows of `openai/gpt-oss-120b` in [traces-td1.csv](../TD1/traces/traces-td1.csv): 12,814 input, 4,677 output. Day prices ([day-prices.csv](day-prices.csv), 2026-12-02): 0.33 and 0.71 USD per million.
+
+(12,814 x 0.33 + 4,677 x 0.71) / 1,000,000 = (4,228.62 + 3,320.67) / 1,000,000 = **0.00754929 USD**, i.e. 0.000377 USD per question over 20 questions.
+
+**What was found:**
+- The cost of the line matches the table (0.00754929 and 0.0003774645).
+- The table has only single-model lines. The TD 2 2-of-3 quorum, the day 2-of-3 quorum and the routing rule, required by the statement, are missing.
