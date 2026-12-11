@@ -8,7 +8,7 @@ Run from the repo root:
 Rules (enonce-td3-en, methode-cout-en):
 - call cost = (tokens_prompt x input_price + tokens_completion x output_price) / 1,000,000, USD excl. tax;
   tokens_completion already includes reasoning, so tokens_reasoning is never added;
-- a call refused before any answer (HTTP 401/404/429) stays in attempts at cost 0, HTTP status as proof;
+- a call refused before any answer (HTTP 401/429) stays in attempts at cost 0, HTTP status as proof;
   a network error with no status and no counter costs N/A;
 - a missing counter or a missing price is N/A, never 0; a price is used only for the exact same model;
 - every trace line is one attempt (retries included); the last attempt settles the verdict;
@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent          # td3/
 ROOT = HERE.parent                              # repo root
 NA = "N/A"
 N_QUESTIONS = 20
-ACCESS_REFUSAL_STATUSES = {"401", "404", "429"}  # refused before any answer: cost 0, status = proof
+ACCESS_REFUSAL_STATUSES = {"401", "429"}  # refused before any answer: cost 0, status = proof (TD3 statement)
 MILLION = Decimal(1_000_000)
 
 COLUMNS = ["configuration", "panel", "threshold", "nature", "attempts", "access_failures",
@@ -206,7 +206,7 @@ def cost_block(calls):
     total = sum(calls["cost"], Decimal(0)) if complete else None
     return {
         "attempts": len(calls),
-        "access_failures": int(calls["kind"].isin(["access_failure", "network_error"]).sum()),
+        "access_failures": int((calls["kind"] == "access_failure").sum()),  # network errors stay in attempts, cost N/A
         "known_usage_attempts": len(usage),
         "costed_attempts": len(costed),
         "input_tokens": int(usage["input_tokens"].sum()) if len(usage) else NA,
