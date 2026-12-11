@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent          # td3/
 ROOT = HERE.parent                              # repo root
 NA = "N/A"
 N_QUESTIONS = 20
-ACCESS_REFUSAL_STATUSES = {"401", "404", "429"}  # refused before any answer: cost 0, status = proof
+ACCESS_REFUSAL_STATUSES = {"401", "404", "429"}  # refused before any answer: cost 0, status = proof (TD3 statement)
 MILLION = Decimal(1_000_000)
 
 COLUMNS = ["configuration", "panel", "threshold", "nature", "attempts", "access_failures",
@@ -206,7 +206,7 @@ def cost_block(calls):
     total = sum(calls["cost"], Decimal(0)) if complete else None
     return {
         "attempts": len(calls),
-        "access_failures": int(calls["kind"].isin(["access_failure", "network_error"]).sum()),
+        "access_failures": int((calls["kind"] == "access_failure").sum()),  # network errors stay in attempts, cost N/A
         "known_usage_attempts": len(usage),
         "costed_attempts": len(costed),
         "input_tokens": int(usage["input_tokens"].sum()) if len(usage) else NA,
@@ -227,6 +227,9 @@ def actual_spend(calls):
     cost_native gives N/A."""
     answered = calls[calls["kind"] == "answered"]
     native = answered["cost_native"].str.strip()
+    if len(answered) == 0 and (calls["kind"] == "access_failure").all():
+        statuses = ", ".join(sorted(set(calls["http_status"])))
+        return "0", f"all {len(calls)} calls refused before any answer (HTTP {statuses}): nothing billed"
     if len(answered) == 0 or (native == "").any():
         missing = int((native == "").sum())
         return NA, (f"cost_native empty on {missing} of {len(answered)} answered calls; "
@@ -344,6 +347,141 @@ def explain_call(calls, prices, model, case):
           f" / 1,000,000 = ({fmt_usd(a)} + {fmt_usd(b)}) / 1,000,000 = {fmt_usd(c['cost'])} USD excl. tax")
 
 
+# ---------------------------------------------------------------------------
+# Part A2: quorums, routing rule, escalation, modified case
+# ---------------------------------------------------------------------------
+
+G120, G20, QWEN = "openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"
+NORTH, DOTS = "cohere/north-mini-code:free", "dots-studio/dots-3-note-preview:free"
+LING = "inclusionai/ling-3.0-flash-sante:free"   # day model
+CASES = [f"C{i:02d}" for i in range(1, N_QUESTIONS + 1)]
+
+# Routing rule of TD 2 (TD2/Pair C/TD2_groupC.md), internal-dashboard version.
+# Per family: models in order = first model, then the "if unavailable" fallbacks.
+# C10 (F2b, one cell only) is a 2-of-3 quorum even for the dashboard, as the rule says.
+ROUTING_RULE = {
+    "F1 period": (["C01", "C04", "C05", "C06", "C07", "C20"], [NORTH, DOTS, G20]),
+    "F2 age at a date": (["C02", "C08", "C09", "C11"], [G120, QWEN]),
+    "F2b age at the order": (["C10"], ("quorum", [G20, G120, QWEN], 2)),
+    "F3 product list": (["C03", "C12", "C13", "C14"], [NORTH, DOTS, G20]),
+    "combinations": (["C15", "C16", "C17", "C18", "C19"], [G20, G120]),
+}
+
+
+def cell_value(verdicts, model, case):
+    """Value proposed by a model on a case = value of its last attempt (None if no value)."""
+    sel = verdicts[(verdicts["model"] == model) & (verdicts["case_id"] == case)]
+    return sel.iloc[0]["value"] if len(sel) else None
+
+
+def vote(values, k):
+    """k-of-n vote: the value given by at least k members, else None (abstention). None does not vote."""
+    counts = {}
+    for v in values:
+        if v is not None:
+            counts[v] = counts.get(v, 0) + 1
+    winners = [v for v, n in counts.items() if n >= k]
+    return winners[0] if winners else None
+
+
+def judge(value, reference, case):
+    return "abstention" if value is None else ("correct" if value == reference[case] else "incorrect")
+
+
+def select_calls(calls, cells):
+    """Every attempt (retries included) of the given (model, case) cells."""
+    cells = set(cells)
+    mask = [(m, c) in cells for m, c in zip(calls["model"], calls["case_id"])]
+    return calls[mask]
+
+
+def composite_row(name, panel, threshold, calls, cells, outcomes, prices, note=""):
+    sub = select_calls(calls, cells)
+    block = cost_block(sub)
+    outcomes = pd.Series(outcomes)
+    correct, incorrect, abstentions = outcome_counts(outcomes)
+    spend, evidence = actual_spend(sub)
+    price_date, price_source = price_columns(panel, prices)
+    limitations = limitations_for(block, panel, prices, sub)
+    return {
+        "configuration": name, "panel": " + ".join(panel), "threshold": threshold,
+        "nature": nature_of(sub),
+        **{k: v for k, v in block.items() if not k.startswith("_")},
+        "actual_spend_usd_ex_tax": spend, "actual_spend_evidence": evidence,
+        "correct": correct, "incorrect": incorrect, "abstentions": abstentions,
+        "price_date": price_date, "price_source": price_source,
+        "trace_file": "; ".join(sorted(set(sub["trace_file"]))),
+        "limitations": (note + "; " if note else "") + limitations,
+    }
+
+
+def quorum_row(name, panel, k, calls, verdicts, reference, prices):
+    """k-of-n quorum: every member is called on every question; all its attempts are counted."""
+    cells = [(m, c) for c in CASES for m in panel]
+    outcomes = [judge(vote([cell_value(verdicts, m, c) for m in panel], k), reference, c) for c in CASES]
+    return composite_row(name, panel, f"{k}-of-{len(panel)}", calls, cells, outcomes, prices)
+
+
+def escalation_row(name, first, second, third, calls, verdicts, reference, prices):
+    """Call first and second; same value -> deliver it; otherwise call third and vote 2 of 3."""
+    cells, outcomes, escalated = [], [], 0
+    for c in CASES:
+        cells += [(first, c), (second, c)]
+        v1, v2 = cell_value(verdicts, first, c), cell_value(verdicts, second, c)
+        if v1 is not None and v1 == v2:
+            outcomes.append(judge(v1, reference, c))
+        else:
+            escalated += 1
+            cells.append((third, c))
+            outcomes.append(judge(vote([v1, v2, cell_value(verdicts, third, c)], 2), reference, c))
+    note = f"third model called on {escalated} of {N_QUESTIONS} questions (disagreement or missing value)"
+    return composite_row(name, [first, second, third], "2-of-2, then 2-of-3", calls, cells, outcomes,
+                         prices, note)
+
+
+def routing_row(name, calls, verdicts, reference, prices):
+    """TD 2 routing rule. A model that is refused (HTTP 401/404/429 on its last attempt) is unavailable:
+    its refused calls are counted, then the next model of the family is called."""
+    cells, outcomes, panel = [], {}, []
+    for cases, rule in ROUTING_RULE.values():
+        models = rule[1] if rule[0] == "quorum" else rule
+        panel += [m for m in models if m not in panel]
+        for c in cases:
+            if rule[0] == "quorum":
+                _, members, k = rule
+                cells += [(m, c) for m in members]
+                outcomes[c] = judge(vote([cell_value(verdicts, m, c) for m in members], k), reference, c)
+                continue
+            outcomes[c] = "abstention"            # every model of the family unavailable
+            for m in rule:
+                mc = calls[(calls["model"] == m) & (calls["case_id"] == c)].sort_values("attempt_no")
+                cells.append((m, c))
+                if len(mc) and mc.iloc[-1]["kind"] == "answered":
+                    outcomes[c] = judge(cell_value(verdicts, m, c), reference, c)
+                    break
+    outcomes = [outcomes[c] for c in CASES]
+    note = "rule TD2/Pair C/TD2_groupC.md, internal-dashboard version (first model, fallbacks, C10 quorum)"
+    return composite_row(name, panel, "1 model per family (C10: 2-of-3)", calls, cells, outcomes,
+                         prices, note)
+
+
+def withdraw_model(traces, model):
+    """Modified case of the day: every question sent to `model` becomes ONE call refused before any
+    answer (HTTP 404, no value, no token counter, cost 0)."""
+    old = traces[traces["model_requested"] == model]
+    assert len(old), f"{model} not in the traces"
+    template = old.iloc[0]
+    new = []
+    for c in CASES:
+        r = {col: "" for col in traces.columns}
+        r.update(provider=template["provider"], model_requested=model, case_id=c, http_status="404",
+                 verdict="not_executed", error="model withdrawn by the provider (modified case of the day)",
+                 attempts="1", nature="modified-case", trace_file="TD3/modified-case-en.md")
+        r["attempt_no"] = 1
+        new.append(r)
+    return pd.concat([traces[traces["model_requested"] != model], pd.DataFrame(new)], ignore_index=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--prices", type=Path, default=HERE / "day-prices.csv")
@@ -353,12 +491,16 @@ def main():
     ap.add_argument("--out", type=Path, default=HERE / "configuration-table.csv")
     ap.add_argument("--prices-out", type=Path, default=None,
                     help="default: prices-used.csv next to --out")
+    ap.add_argument("--withdraw", default=None,
+                    help="modified case: model withdrawn (every call HTTP 404), e.g. openai/gpt-oss-120b")
     ap.add_argument("--example", default="openai/gpt-oss-120b:C01",
                     help="MODEL:CASE of the call to explain step by step")
     args = ap.parse_args()
 
     prices = load_prices(args.prices)
     traces = load_traces(args.traces, args.day_traces)
+    if args.withdraw:
+        traces = withdraw_model(traces, args.withdraw)
     reference = load_reference(args.reference)
     calls = build_calls(traces, prices)
     verdicts = question_verdicts(calls, reference)
@@ -367,6 +509,16 @@ def main():
     for required in ("openai/gpt-oss-20b", "openai/gpt-oss-120b"):
         assert required in models, f"{required} missing from the traces"
     rows = [single_model_row(calls, verdicts, m, prices) for m in models]
+    # Part A2: composite configurations
+    rows += [
+        quorum_row("Quorum 2-of-3 TD2", [G120, NORTH, QWEN], 2, calls, verdicts, reference, prices),
+        quorum_row("Quorum 2-of-3 of the day", [G120, G20, LING], 2, calls, verdicts, reference, prices),
+        quorum_row("Quorum 2-of-3 Groq", [G120, G20, QWEN], 2, calls, verdicts, reference, prices),
+        quorum_row("Quorum 3-of-5 TD1", [G120, G20, QWEN, NORTH, DOTS], 3, calls, verdicts, reference, prices),
+        routing_row("Routing rule TD2", calls, verdicts, reference, prices),
+        escalation_row("Escalation 120b + 20b, then ling", G120, G20, LING, calls, verdicts, reference, prices),
+        escalation_row("Escalation 120b + 20b, then qwen", G120, G20, QWEN, calls, verdicts, reference, prices),
+    ]
     for row in rows:
         check_row(row)
 
@@ -378,7 +530,8 @@ def main():
     print(f"wrote {args.out} ({len(table)} rows) and {prices_out}")
 
     model, case = args.example.rsplit(":", 1)
-    explain_call(calls, prices, model, case)
+    if model != args.withdraw:
+        explain_call(calls, prices, model, case)
 
 
 if __name__ == "__main__":
