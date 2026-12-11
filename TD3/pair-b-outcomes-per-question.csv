@@ -108,7 +108,7 @@ configuration,case_id,reference,value,outcome,note
 6 TD 2 routing rule (Pair C),C07,13970,13970,right,F1 -> cohere/north-mini-code:free
 6 TD 2 routing rule (Pair C),C08,605580,605580,right,F2 -> openai/gpt-oss-120b
 6 TD 2 routing rule (Pair C),C09,487980,487980,right,F2 -> openai/gpt-oss-120b
-6 TD 2 routing rule (Pair C),C10,558980,558980,right,F2b -> openai/gpt-oss-20b
+6 TD 2 routing rule (Pair C),C10,558980,558980,right,"F2b -> 2-of-3 quorum (20b, 120b, qwen)"
 6 TD 2 routing rule (Pair C),C11,446690,446690,right,F2 -> openai/gpt-oss-120b
 6 TD 2 routing rule (Pair C),C12,1666490,1666490,right,F3 -> cohere/north-mini-code:free
 6 TD 2 routing rule (Pair C),C13,107740,107740,right,F3 -> cohere/north-mini-code:free

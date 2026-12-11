@@ -30,12 +30,12 @@ Right = value equal to the reference; wrong = another value; no answer = no valu
 | 3 | ling-3.0-flash-sante alone (day model) | 18 of 20 | 2 of 20 (C18, C19) | 0 of 20 | N/A | 0/20 |
 | 4 | TD 2 2-of-3 quorum (120B, Cohere, Qwen) | 17 of 20 | 0 of 20 | 3 of 20 (C15, C17, C19) | N/A, known subtotal 0.026419 for the batch | 38/58 |
 | 5 | Day 2-of-3 quorum (120B, 20B, Ling) | 20 of 20 | 0 of 20 | 0 of 20 | N/A, known subtotal 0.011703 for the batch | 40/60 |
-| 6 | TD 2 routing rule (Pair C) | 20 of 20 | 0 of 20 | 0 of 20 | N/A, known subtotal 0.003290 for the batch | 10/20 |
+| 6 | TD 2 routing rule (Pair C) | 20 of 20 | 0 of 20 | 0 of 20 | N/A, known subtotal 0.004863 for the batch | 12/22 |
 | 8 | Priced 2-of-3 quorum (120B, 20B, Qwen), extra line | 20 of 20 | 0 of 20 | 0 of 20 | **0.0015286** | 58/58 |
 
 Coverage = costed attempts / attempts with known usage. Access failures (HTTP 429) consumed no tokens and are counted apart: 2 for 20B (C18, C19, retried successfully), 6 for Qwen. N/A comes from models without a documented paid route of the exact same model: Cohere, Dots and Ling. For Ling, `day-prices.csv` states that **no endpoint serves this model** on 2 December 2026.
 
-Routing rule (line 6): the code of [atelier-routage-paire-C.py](../TD2/Pair%20C/atelier-routage-paire-C.py) gives the same model as the written rule on each question: Cohere on F1 and F3 (10 questions), gpt-oss-120b on F2 (4), gpt-oss-20b on F2b and combinations (6). Its 20 of 20 is in-sample: the rule was built from these same twenty questions, so this score does not test it.
+Routing rule (line 6): the code of [atelier-routage-paire-C.py](../TD2/Pair%20C/atelier-routage-paire-C.py) gives the same model as the written rule on each question: Cohere on F1 and F3 (10 questions), gpt-oss-120b on F2 (4), gpt-oss-20b on the combinations (5). On F2b (C10), both the written rule and the code's `checks` require a 2-of-3 quorum (gpt-oss-20b, gpt-oss-120b, qwen3.8-27b) even for the internal dashboard: the three models are called, which gives 24 attempts, as in Pair A's table. Its 20 of 20 is in-sample: the rule was built from these same twenty questions, so this score does not test it.
 
 ## Total cost per question
 

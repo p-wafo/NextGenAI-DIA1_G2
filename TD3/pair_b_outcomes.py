@@ -175,6 +175,10 @@ def main():
         request = {"family": FAMILY[case], "use": "internal", "can_wait": False,
                    "deadline_minutes": 0, "budget": 0.0}
         result = routing.choose(request, routing.RESOURCES)
+        # F2b (C10): the written rule and the code's "checks" require a 2-of-3 quorum
+        # (gpt-oss-20b, gpt-oss-120b, qwen) even for the internal dashboard.
+        if result["checks"].startswith("2-of-3 quorum"):
+            return None
         return ROUTE_ID_TO_MODEL[result["resource"]]
 
     configs = [
@@ -212,10 +216,22 @@ def main():
                 val = decision["value"] if decision["consensus"] else None
                 res, note = outcome(val, ref), f"votes={decision['votes']} k={k}"
             else:
-                p, m = routed_model(case)
-                val = value_of(last.get((p, m, case)))
-                res, note = outcome(val, ref), f"{FAMILY[case]} -> {m}"
-                used_rows += attempts.get((p, m, case), [])
+                routed = routed_model(case)
+                if routed is None:
+                    proposals = []
+                    for p, m in (OSS_20B, OSS_120B, QWEN):
+                        v = value_of(last.get((p, m, case)))
+                        proposals.append(SimpleNamespace(provider=p, model_requested=m, value=v,
+                                                         verdict="executed" if v is not None else "error"))
+                        used_rows += attempts.get((p, m, case), [])
+                    decision = vote(None, proposals, 2)
+                    val = decision["value"] if decision["consensus"] else None
+                    res, note = outcome(val, ref), f"{FAMILY[case]} -> 2-of-3 quorum (20b, 120b, qwen)"
+                else:
+                    p, m = routed
+                    val = value_of(last.get((p, m, case)))
+                    res, note = outcome(val, ref), f"{FAMILY[case]} -> {m}"
+                    used_rows += attempts.get((p, m, case), [])
             counts[res] += 1
             detail.append({"configuration": name, "case_id": case, "reference": ref,
                            "value": "" if val is None else val, "outcome": res, "note": note})
