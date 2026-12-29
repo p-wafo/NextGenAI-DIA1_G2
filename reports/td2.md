@@ -1,7 +1,7 @@
 # TD 2 — Vote and route
 
 **Class: DIA1 · Sub-group: DIA1-G2**
-**Session: 18 November 2026 · Pack: 2026-11-18-students-6**
+**Session: 18 November 2026 · Pack: 2026-11-18-students-7**
 **Members: Pierre-Olivier WAFO BAKAM, Oryssa Stella TALATALA, Hugo HOUPPE, Cecilia Sessi DOSSA, Einstein KADJI DIFFO, Tony THEBAUD-PERRIER, Jolan NALLET--PANG**
 
 All TD 2 work is in [TD2/](../TD2/). The three parts are gathered in [TD2/TD2.md](../TD2/TD2.md); each pair's own files and cross-reviews are in [Pair A](../TD2/Pair%20A/), [Pair B](../TD2/Pair%20B/) and [Pair C](../TD2/Pair%20C/). Every figure below is computed offline from the TD 1 traces [traces-td1.csv](../TD1/traces/traces-td1.csv) (106 rows, `nature = real`) and the references [reference-td1.csv](../TD1/reference-td1.csv); no new model call was made in TD 2.
