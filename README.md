@@ -10,7 +10,7 @@ Course packs: `2026-10-18-students-1` (TD 1) and `2026-11-18-students-5` (TD 2).
 |---|---|---|
 | Oryssa Stella TALATALA | A — GPT-OSS 120B (Groq) | B — wrong consensus |
 | Jolan NALLET--PANG | B — GPT-OSS 20B (Groq); trace consolidation; TD 1 analysis | A — k-of-n vote |
-| Cecilia Sessi DOSSA | C — Cohere North Mini Code (OpenRouter) | C — routing rule |
+| Cecilia Sessi DOSSA, Einstein KADJI DIFFO | C — Cohere North Mini Code (OpenRouter) | C — routing rule |
 | Tony THEBAUD-PERRIER | D — Qwen3.8-27B (Groq) | A — k-of-n vote |
 | Hugo HOUPPE | E — Dots3-Note Preview (OpenRouter); TD 1 analysis | B — wrong consensus |
 | Pierre-Olivier WAFO BAKAM | F — reference cross-checks, consolidation, repository | B — wrong consensus |
