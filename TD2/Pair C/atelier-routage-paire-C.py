@@ -11,7 +11,83 @@ Cash is a fictional cost per request, computed from the documented paid list
 price (TD1/results/five-model-summary-en.csv) with a fixed token envelope.
 Quota availability is supplied by the scenario, not measured from a provider.
 """
-import argparse
+import argparse(base) tsapx@tsapx-pc:~$ sudo apt update && sudo apt install --only-upgrade -y code
+[sudo] Mot de passe de tsapx : 
+Atteint :1 http://fr.archive.ubuntu.com/ubuntu noble InRelease                          
+Réception de :2 http://fr.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]    
+Atteint :3 https://dl.winehq.org/wine-builds/ubuntu noble InRelease                     
+Ign :4 https://downloads.claude.ai/claude-desktop/apt/stable stable InRelease           
+Réception de :5 https://downloads.claude.ai/claude-desktop/apt/stable stable Release [2 124 B]
+Réception de :6 http://fr.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]   
+Atteint :7 https://downloads.k8slens.dev/apt/debian stable InRelease                    
+Réception de :8 https://dl.google.com/linux/chrome-stable/deb stable InRelease [2 548 B]
+Réception de :9 https://packages.microsoft.com/repos/edge-stable stable InRelease [3 590 B]
+Atteint :10 https://ppa.launchpadcontent.net/ansible/ansible/ubuntu noble InRelease     
+Réception de :11 https://downloads.claude.ai/claude-desktop/apt/stable stable Release.gpg [833 B]
+Atteint :12 https://ppa.launchpadcontent.net/solaar-unifying/ppa/ubuntu noble InRelease 
+Réception de :13 https://packages.microsoft.com/repos/code stable InRelease [3 590 B]   
+Réception de :14 https://packages.microsoft.com/repos/edge-stable stable/main amd64 Packages [67,5 kB]
+Réception de :15 https://dl.google.com/linux/chrome-stable/deb stable/main amd64 Packages [1 403 B]
+Réception de :16 http://fr.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB] 
+Réception de :17 https://downloads.claude.ai/claude-desktop/apt/stable stable/main amd64 Packages [9 565 B]
+Réception de :18 https://packages.microsoft.com/repos/code stable/main amd64 Packages [31,7 kB]
+Réception de :19 http://fr.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1 549 kB]
+Réception de :20 http://fr.archive.ubuntu.com/ubuntu noble-updates/main i386 Packages [598 kB]
+Réception de :21 http://fr.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+Réception de :22 http://fr.archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [189 kB]
+Réception de :23 http://fr.archive.ubuntu.com/ubuntu noble-updates/main Icons (48x48) [39,5 kB]
+Réception de :24 http://fr.archive.ubuntu.com/ubuntu noble-updates/main Icons (64x64) [55,7 kB]
+Réception de :25 http://fr.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1 757 kB]
+Réception de :26 http://fr.archive.ubuntu.com/ubuntu noble-updates/universe i386 Packages [1 172 kB]
+Ign :26 http://fr.archive.ubuntu.com/ubuntu noble-updates/universe i386 Packages        
+Réception de :27 http://fr.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+Réception de :28 http://fr.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [388 kB]
+Réception de :29 http://fr.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Réception de :30 http://fr.archive.ubuntu.com/ubuntu noble-security/main i386 Packages [424 kB]
+Réception de :31 http://fr.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1 310 kB]
+Réception de :32 http://fr.archive.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+Réception de :33 http://fr.archive.ubuntu.com/ubuntu noble-security/main amd64 Components [55,0 kB]
+Réception de :34 http://fr.archive.ubuntu.com/ubuntu noble-security/main Icons (48x48) [21,4 kB]
+Réception de :35 http://fr.archive.ubuntu.com/ubuntu noble-security/main Icons (64x64) [29,7 kB]
+Réception de :36 http://fr.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1 289 kB]
+Réception de :37 http://fr.archive.ubuntu.com/ubuntu noble-security/universe i386 Packages [865 kB]
+Réception de :38 http://fr.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [273 kB]
+Réception de :39 http://fr.archive.ubuntu.com/ubuntu noble-security/universe amd64 Components [76,8 kB]
+Réception de :40 http://fr.archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5 780 B]
+Réception de :41 http://fr.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12,6 kB]
+Réception de :26 http://fr.archive.ubuntu.com/ubuntu noble-updates/universe i386 Packages [1 172 kB]
+11,5 Mo réceptionnés en 16s (708 ko/s)                                                  
+Lecture des listes de paquets... Fait
+Construction de l'arbre des dépendances... Fait
+Lecture des informations d'état... Fait      
+49 paquets peuvent être mis à jour. Exécutez « apt list --upgradable » pour les voir.
+Lecture des listes de paquets... Fait
+Construction de l'arbre des dépendances... Fait
+Lecture des informations d'état... Fait      
+Les paquets suivants seront mis à jour :
+  code
+1 mis à jour, 0 nouvellement installés, 0 à enlever et 48 non mis à jour.
+Il est nécessaire de prendre 262 Mo dans les archives.
+Après cette opération, 112 Mo d'espace disque seront libérés.
+Réception de :1 https://packages.microsoft.com/repos/code stable/main amd64 code amd64 1.150.0-1796795979 [262 MB]
+262 Mo réceptionnés en 2min 33s (1 715 ko/s)                                            
+Préconfiguration des paquets...
+(Lecture de la base de données... 336180 fichiers et répertoires déjà installés.)
+Préparation du dépaquetage de .../code_1.150.0-1796795979_amd64.deb ...
+Dépaquetage de code (1.150.0-1796795979) sur (1.149.0-1796167719) ...
+Paramétrage de code (1.150.0-1796795979) ...
+Traitement des actions différées (« triggers ») pour gnome-menus (3.36.0-1.1ubuntu3) ...
+Traitement des actions différées (« triggers ») pour shared-mime-info (2.4-4) ...
+Traitement des actions différées (« triggers ») pour mailcap (3.70+nmu1ubuntu1.24.04.1) .
+..
+Traitement des actions différées (« triggers ») pour desktop-file-utils (0.27-2build1) ..
+.
+(base) tsapx@tsapx-pc:~$ code --version
+1.150.0
+c1c08d4bc39acf595a956a93846b9cd257d466af
+x64
+(base) tsapx@tsapx-pc:~$ 
+
 import json
 
 # Fixed token envelope per request (order of magnitude, assumption to check
